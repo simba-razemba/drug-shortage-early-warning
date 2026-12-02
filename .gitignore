@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific ----
+# Data (too big for GitHub, and re-downloadable)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Neo4j database files
+neo4j/data/
+neo4j/import/*
+!neo4j/import/.gitkeep
+
+# Local clutter
+.DS_Store
