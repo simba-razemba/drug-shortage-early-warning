@@ -1,0 +1,1 @@
+In phase 0 i learnt how to use Git in a project and connecting neo4j with python libraries as well. The biggest lesson was on how my home folder turned out to be a github repo.
