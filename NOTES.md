@@ -8,3 +8,20 @@ openFDA fields are lists, so explode before joining.
 The 179 unlinked records are 109 To Be Discontinued (labels gone after discontinuation) and 70 Current, including major injectables.
 Fix: borrow the UNII from same-name linked records. Recovered X of 179, with Y still unmatched.
 Borrowing UNII from same-name records recovered 102 of 186. Remaining: 5 Current and 79 To Be Discontinued, to match via the NDC directory in Phase 2.
+Tot_Mftr is a current-year snapshot (leakage), so manufacturers are rebuilt per year from claims.
+Raw manufacturer counts are noisy, so use claims-share HHI and effective suppliers for 2021.
+Part D names use abbreviations ("HCl") and have no dosage form, so they join at ingredient level.
+Part D is outpatient only, so expect partial coverage of injectables.
+The initial HHI mixed brand and generic rows and dosage forms. Restricting to generics changed the list by X drugs.
+Part D grouped by generic name mixes brand and generic products. Narcan held about 95% of naloxone claims, so naloxone looked falsely single-source.
+Generic rows have a * on Brnd_Name. The first filter missed them, and the row-level check caught it.
+Fix: strip the *, then compute HHI on generic rows only.
+"* = spending reflects multiple routes of administration (per the data dictionary). Kept as a multi_route flag.
+define each column in one place only. That's also why, in Phase 2, this logic moves out of the notebook into src/clean.py as a function. Notebooks are for exploring, and the reusable logic lives in src/.
+Recall linking looks better than it first seemed. Overall only 51.6% of recalls can be linked to products. But for recalls from ANDA labelers, the ones that actually matter for generic supply, 79.5% are linkable. Most of the unlinkable recalls come from compounders and homeopathic firms you were going to drop anyway. That's a nice line for your README: "Filtering out compounders raised the recall link rate from 52% to 80%."
+
+The openFDA IDs add almost nothing on top of the text NDCs (51.5% → 51.6%). Recalls that have openFDA IDs nearly always have an NDC in the text too. So in Phase 2, regex NDC extraction is the main linking method, with openFDA IDs as a cross-check.
+
+About 33% of recalls (roughly 6,000) come from ANDA labelers. That's still plenty for recall features.
+
+1900-01-01 is a placeholder, not a real date. Nobody marketed a drug in 1900. It's a sentinel value someone used for "unknown". This trap hides in a lot of real data.
