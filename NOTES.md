@@ -34,3 +34,6 @@ Switched the drug group to the active ingredient name (salts, forms and strength
 Kept unii_group for checking and for linking to the NDC directory.
 After merging: 72 drug groups ever short, 28 new since 2023, 44 excluded.
 152 drug groups with discontinuation notices since 2023. Counting all of them would reward manufacturer count (a confound). Plan: count a discontinuation only when it leaves 2 or fewer manufacturers.
+46% of ANDA listings are repackagers (original_packager is blank). Keeping only True removed them, and median manufacturers per group went from 5 to 4.
+442 of 1,795 generic drug groups (25%) have a single manufacturer.
+78 drug groups are listed only by repackagers, so they're missing from the manufacturer counts.

@@ -175,6 +175,8 @@ def clean_ndc(records):
     col = "openfda.is_original_packager"
     df["original_packager"] = df[col].map(_first) if col in df else None
 
+    df["is_repackager"] = df["original_packager"] != True    # openFDA marks originals True; repackagers are blank
+
     keep = ["product_ndc", "generic_name", "dosage_form", "drug_group", "labeler_name",
-            "labeler", "start", "is_controlled", "original_packager"]
+            "labeler", "start", "is_controlled", "original_packager", "is_repackager"]
     return df[keep]
