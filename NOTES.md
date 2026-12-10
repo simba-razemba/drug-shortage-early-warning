@@ -32,3 +32,5 @@ test files only import functions. They never define them. Then this kind of over
 UNII keys split one drug into several groups (clindamycin injection had 4) because of salt-form UNIIs, and borrowing created fake combinations.
 Switched the drug group to the active ingredient name (salts, forms and strengths stripped) plus coarse form. This also works with Part D, which has no UNIIs.
 Kept unii_group for checking and for linking to the NDC directory.
+After merging: 72 drug groups ever short, 28 new since 2023, 44 excluded.
+152 drug groups with discontinuation notices since 2023. Counting all of them would reward manufacturer count (a confound). Plan: count a discontinuation only when it leaves 2 or fewer manufacturers.
