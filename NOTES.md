@@ -29,3 +29,6 @@ About 33% of recalls (roughly 6,000) come from ANDA labelers. That's still plent
 Some ANDA start dates come before 1984, which is impossible for that approval route. They don't affect the pre-2023 universe, but cap or drop them if you add a product-age feature.
 331 ANDA products have start dates before 1984. Most date from 1971 on, which fits pre-Hatch-Waxman ANDAs for older drugs. About 6 are dated before 1970 and are likely data errors. None of this affects the pre-2023 universe.
 test files only import functions. They never define them. Then this kind of overriding can't happen.
+UNII keys split one drug into several groups (clindamycin injection had 4) because of salt-form UNIIs, and borrowing created fake combinations.
+Switched the drug group to the active ingredient name (salts, forms and strengths stripped) plus coarse form. This also works with Part D, which has no UNIIs.
+Kept unii_group for checking and for linking to the NDC directory.

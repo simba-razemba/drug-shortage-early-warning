@@ -1,4 +1,4 @@
-from src.clean import norm_text, coarse_form, ndc11, unii_key, drug_group
+from src.clean import norm_text, coarse_form, ndc11, unii_key, drug_group, moiety_name, drug_group_name
 
 
 def test_norm_text_expands_abbreviations():
@@ -39,3 +39,23 @@ def test_missing_values_are_handled():
     assert unii_key(None) is None
     assert ndc11(nan) is None
     assert drug_group(nan, "TABLET") is None
+
+def test_moiety_name_merges_salt_forms():
+    assert moiety_name("Clindamycin Phosphate Injection") == "clindamycin"
+    assert moiety_name("Clindamycin Palmitate Hydrochloride Injection") == "clindamycin"
+    assert moiety_name("Remifentanil HCl") == "remifentanil"
+
+
+def test_moiety_name_keeps_combinations():
+    assert moiety_name("Lopinavir and Ritonavir Oral Solution") == "lopinavir ritonavir"
+    assert moiety_name("Amphetamine Aspartate Monohydrate, Amphetamine Sulfate, "
+                       "Dextroamphetamine Saccharate, Dextroamphetamine Sulfate Tablet") == "amphetamine dextroamphetamine"
+
+
+def test_moiety_name_keeps_salts_that_are_the_drug():
+    assert moiety_name("Sodium Chloride 0.9% Injection") == "chloride sodium"
+    assert moiety_name("Dextrose Monohydrate 5% Injection") == "dextrose"
+
+
+def test_drug_group_name():
+    assert drug_group_name("Clindamycin Phosphate Injection", "Injection") == "clindamycin | injection"

@@ -98,9 +98,44 @@ def clean_shortages(records):
     df["unii"] = df["unii"].where(df["unii"].notna(), borrowed)
 
     df["form"] = df["dosage_form"].map(coarse_form)
-    df["drug_group"] = [drug_group(u, f) for u, f in zip(df["unii"], df["dosage_form"])]
+    df["unii_group"] = [drug_group(u, f) for u, f in zip(df["unii"], df["dosage_form"])]
+    df["drug_group"] = [drug_group_name(n, f) for n, f in zip(df["generic_name"], df["dosage_form"])]
     df["posted"] = pd.to_datetime(df["initial_posting_date"], format="mixed", errors="coerce")
 
     keep = ["generic_name", "company_name", "status", "dosage_form", "form",
-            "unii", "unii_source", "drug_group", "posted", "therapeutic_category"]
+            "unii", "unii_source", "drug_group", "posted", "therapeutic_category", "unii_group"]
     return df[keep]
+# Salt and hydrate words: same supply chain whether it's the phosphate or hydrochloride form.
+SALT_WORDS = {
+    "hydrochloride", "hydrobromide", "phosphate", "sulfate", "sodium", "potassium",
+    "calcium", "magnesium", "citrate", "acetate", "tartrate", "bitartrate", "maleate",
+    "mesylate", "dimesylate", "succinate", "palmitate", "fumarate", "besylate",
+    "aspartate", "saccharate", "chloride", "bromide", "lactate", "gluconate",
+    "monohydrate", "dihydrate", "trihydrate", "anhydrous", "disodium",
+}
+# Form and filler words: the form is captured separately by coarse_form().
+FORM_WORDS = {
+    "injection", "injectable", "tablet", "tablets", "capsule", "capsules", "solution",
+    "suspension", "oral", "extended", "release", "delayed", "chewable", "film", "coated",
+    "ophthalmic", "topical", "cream", "ointment", "concentrate", "irrigant", "spray",
+    "powder", "lyophilized", "for", "and", "in", "with", "of", "usp", "sterile",
+}
+
+
+def moiety_name(generic_name):
+    """Active ingredient name(s) without salts, forms or strengths.
+
+    'Clindamycin Phosphate Injection' -> 'clindamycin'
+    Combination products keep every ingredient, sorted: 'lopinavir ritonavir'.
+    If stripping salts leaves nothing ('Sodium Chloride'), the salt words are the drug, so keep them.
+    """
+    words = [w for w in norm_text(generic_name).split()
+             if w not in FORM_WORDS and not any(ch.isdigit() for ch in w)]
+    core = [w for w in words if w not in SALT_WORDS]
+    return " ".join(sorted(set(core or words))) or None
+
+
+def drug_group_name(generic_name, dosage_form):
+    """The unit of analysis: active ingredient name(s) + coarse dosage form."""
+    m = moiety_name(generic_name)
+    return f"{m} | {coarse_form(dosage_form)}" if m else None
