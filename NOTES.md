@@ -25,3 +25,6 @@ The openFDA IDs add almost nothing on top of the text NDCs (51.5% → 51.6%). Re
 About 33% of recalls (roughly 6,000) come from ANDA labelers. That's still plenty for recall features.
 
 1900-01-01 is a placeholder, not a real date. Nobody marketed a drug in 1900. It's a sentinel value someone used for "unknown". This trap hides in a lot of real data.
+46,072 ANDA prescription products. None have the 1900-01-01 placeholder.
+Some ANDA start dates come before 1984, which is impossible for that approval route. They don't affect the pre-2023 universe, but cap or drop them if you add a product-age feature.
+331 ANDA products have start dates before 1984. Most date from 1971 on, which fits pre-Hatch-Waxman ANDAs for older drugs. About 6 are dated before 1970 and are likely data errors. None of this affects the pre-2023 universe.
