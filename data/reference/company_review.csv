@@ -1,0 +1,252 @@
+name_a,name_b,score,count_a,count_b,decision,is_maker,volume
+zydus,zydus lifesciences,43.47826086956522,702,643,merge,True,643
+northstar rx,northstar rxllc,88.88888888888889,429,296,merge,True,296
+amneal,amneal ny,80.0,455,285,merge,True,285
+amneal,amneal of new york,50.0,455,234,merge,True,234
+hospira,hospira a pfizer,60.86956521739131,345,218,merge,True,218
+mylan,mylan institutional,41.666666666666664,431,149,merge,True,149
+padagis,padagis israel,66.66666666666667,65,114,merge,True,65
+solco healthcare,solco healthcare u s,88.88888888888889,214,56,merge,True,56
+teva,teva parenteral medicines,27.586206896551722,924,38,check,True,38
+amneal,amneal private,60.0,455,33,merge,True,33
+strides,strides science,63.63636363636363,32,177,merge,True,32
+jubilant cadista,jubilant cadista pharmacuticals,68.08510638297872,83,29,merge,True,29
+dr reddys,dr reddys labratories,60.0,725,27,merge,True,27
+granules,granules india,72.72727272727273,148,27,merge,True,27
+heritage,heritage d b a avet,59.25925925925925,23,256,merge,True,23
+mylan,mylan institutional d b a udl,29.411764705882348,431,22,merge,True,22
+mylan institutional,mylan institutional d b a udl,79.16666666666666,149,22,merge,True,22
+nephron,nephron sterile compounding center,34.14634146341463,18,73,merge,True,18
+par,par health,46.15384615384615,18,198,check,True,18
+mylan,mylan a viatris,50.0,431,17,merge,True,17
+mylan,mylan institutional a viatris,29.411764705882348,431,17,merge,True,17
+mylan institutional,mylan institutional a viatris,79.16666666666666,149,17,merge,True,17
+sandoz,sandoz incorporated,48.0,357,16,merge,True,16
+fresenius kabi,fresenius kabi compounding,70.0,761,15,merge,True,15
+actavis,actavis elizabeth,58.33333333333333,270,14,merge,True,14
+lupin,lupin somerset,52.63157894736843,605,13,merge,True,13
+mylan,mylan nashik fdf,47.61904761904761,431,13,merge,True,13
+teva,teva north america,36.36363636363637,924,12,check,True,12
+allergan,allergan sales,72.72727272727273,10,13,merge,True,10
+puracap,puracap dba blu,63.63636363636363,10,36,merge,True,10
+west ward,west ward columbus,66.66666666666667,42,10,check,True,10
+bausch lomb,bausch lomb incorporated,62.857142857142854,9,34,merge,True,9
+rhodes,rhodes l p,75.0,45,9,merge,True,9
+rising,rising holdings,57.14285714285714,9,459,merge,True,9
+teva,teva womens health,36.36363636363637,924,8,check,True,8
+teyro,teyro private,55.55555555555556,8,8,merge,True,8
+actavis,actavis fl,82.35294117647058,270,7,merge,True,7
+jiangsu hengrui,jiangsu hengrui agent evenus,69.76744186046511,22,7,merge,True,7
+legacy,legacy packaging,54.54545454545454,7,12,merge,True,7
+mckesson,mckesson dba sky packaging,47.05882352941176,7,14,merge,True,7
+mckesson,mckesson medical surgical corporate office,31.999999999999996,7,157,merge,True,7
+mckesson,mckesson packaging services,45.714285714285715,7,17,merge,True,7
+nephron,nephron sc,82.35294117647058,18,7,merge,True,7
+quallent,quallent health,69.56521739130434,7,147,merge,True,7
+virtus,virtus opco ii l,54.54545454545454,9,7,merge,True,7
+anthea,anthea private,60.0,6,25,merge,True,6
+civica,civica script,63.1578947368421,80,6,merge,True,6
+glenmark,glenmark generics,64.0,471,6,merge,True,6
+heritage,heritage d b a avet 780779901,43.24324324324324,23,6,merge,True,6
+heritage d b a avet,heritage d b a avet 780779901,79.16666666666666,256,6,merge,True,6
+mckesson,mckesson dba mckesson drug,47.05882352941176,7,6,merge,True,6
+micro,micro s,83.33333333333334,136,6,merge,True,6
+nephron,nephron dba nephron sterile compounding center,26.415094339622648,18,6,merge,True,6
+avkare,avkare incorporated,48.0,182,5,merge,True,5
+brookfield,brookfield prescription center dba md custom rx,35.08771929824561,5,6,merge,True,5
+mayne,mayne commercial,47.61904761904761,40,5,merge,True,5
+somerset therapeutics,somerset therapeutics private,84.0,220,5,merge,True,5
+alcon,alcon research,52.63157894736843,6,4,merge,True,4
+cardinal health,cardinal health 414,88.23529411764706,214,4,merge,True,4
+glenmark,glenmark pharmaceutials,51.61290322580645,471,4,merge,True,4
+hikma,hikma injectables,45.45454545454546,730,4,merge,True,4
+hospira,hospira lake forest,53.84615384615385,345,4,merge,True,4
+international,international medication systems,57.77777777777777,4,23,check,True,4
+pai holdings,pai holdings dba pai,75.0,4,86,merge,True,4
+par,par sterile products,26.086956521739136,18,4,check,True,4
+viatris,viatris specialty,58.33333333333333,26,4,merge,True,4
+actavis,actavis south atlantic,48.275862068965516,270,3,merge,True,3
+apotex,apotex scientific,52.17391304347826,412,3,merge,True,3
+ascent,ascent consumer products,40.0,18,3,merge,True,3
+bluepoint,bluepoint labortories,60.0,293,3,merge,True,3
+jubilant draximage,jubilant draximage dba jubilant radiopharma,59.01639344262295,4,3,merge,True,3
+nexus,nexus pharamaceuticals,37.03703703703704,17,3,merge,True,3
+pfizer,pfizer div pfizer,52.17391304347826,162,3,merge,True,3
+qilu,qilu antibiotics,40.0,57,3,check,True,3
+sagent,sagent pharmaceticals,44.44444444444444,244,3,merge,True,3
+xiamen,xiamen kang zhongyuan biotechnology,29.268292682926834,3,15,merge,True,3
+acme,acme united,53.333333333333336,2,22,check,True,2
+actavis,actavis mid atlantic,51.85185185185186,270,2,merge,True,2
+allegis,allegis holdings,60.86956521739131,2,3,merge,True,2
+azurity,azurity formerly arbor,48.275862068965516,17,2,merge,True,2
+bausch health,bausch health companies,72.22222222222221,2,6,merge,True,2
+bausch lomb,bausch lomb incoporated,64.70588235294117,9,2,merge,True,2
+be,be ag,57.14285714285714,29,2,check,True,2
+c,c o truxton,16.666666666666664,2,7,check,True,2
+cumberland,cumberland assured products,54.054054054054056,3,2,merge,True,2
+fresenius kabi,fresenius kabi fk,90.32258064516128,761,2,merge,True,2
+ge healthcare,ge healthcare ireland,76.47058823529412,3,2,merge,True,2
+hikma,hikma pharmceuticals,40.0,730,2,merge,True,2
+lgm,lgm solutions,37.5,2,10,check,True,2
+pacific,pacific healthcare dba b b pharmacy,33.333333333333336,2,16,merge,True,2
+rising,rising health,63.1578947368421,9,2,merge,True,2
+salix,salix a division of bausch health,26.315789473684216,2,2,merge,True,2
+samson medical technologies,samson medical technologies l l c,90.0,4,2,merge,True,2
+sofie,sofie dba sofie,50.0,2,4,merge,True,2
+upsher smith,upsher smithlaboratories,66.66666666666667,168,2,merge,True,2
+airgas,airgas therapeutics,48.0,1,2,merge,True,1
+ascend,ascend therapeutics,48.0,391,1,merge,True,1
+aurobindo,aurobindo unit i,72.0,1123,1,merge,True,1
+b b,b braun medical,33.333333333333336,1,83,check,True,1
+becton dickinson,becton dickinson and,88.88888888888889,1,13,merge,True,1
+brookfield,brookfield prescription center,50.0,5,1,merge,True,1
+c,c a naturistics,12.5,2,1,check,True,1
+cycle,cycle uk,76.92307692307692,4,1,merge,True,1
+dentsply,dentsply professional division trading as dentsply professional,22.535211267605636,5,1,merge,True,1
+dr reddys,dr reddys labortories,60.0,725,1,merge,True,1
+dr reddys,dr reddys tennessee,64.28571428571428,725,1,merge,True,1
+elite,elite solution,52.63157894736843,61,1,merge,True,1
+endo,endo operations,42.10526315789473,27,1,check,True,1
+epic,epic products,47.05882352941176,215,1,check,True,1
+fresenius kabi,fresenius kabi austria gmbh,68.29268292682926,761,1,merge,True,1
+ge healthcare,ge healthcare life sciences,65.0,3,1,merge,True,1
+glenmark,glenmark therapeutics,55.172413793103445,471,1,merge,True,1
+granules,granules consumer health,50.0,148,1,merge,True,1
+gsms,gsms incorporated,38.095238095238095,1,11,check,True,1
+henry schein,henry schein and glove club hsi gloves,48.0,3,1,merge,True,1
+hikma,hikma pharmacuticals,40.0,730,1,merge,True,1
+huons,huons south korea,45.45454545454546,11,1,merge,True,1
+inventia healthcare,inventia healthcare private,82.6086956521739,8,1,merge,True,1
+linde gas,linde gas equipment,64.28571428571428,1,1,merge,True,1
+lupin,lupin unit 1,58.82352941176471,605,1,merge,True,1
+mckesson,mckesson medical surgical,48.484848484848484,7,1,merge,True,1
+msn private,msn private formulations division unit ii,42.307692307692314,28,1,merge,True,1
+mylan,mylan lab,71.42857142857143,431,1,merge,True,1
+mylan,mylan specialty a viatris,33.333333333333336,431,1,merge,True,1
+mylan,mylan sterile products division,27.77777777777778,431,1,merge,True,1
+novel,novel d b a lupin,45.45454545454546,25,1,merge,True,1
+novel,novel d b a lupin somerset,32.25806451612904,25,1,merge,True,1
+onesource specialty,onesource specialty pte,90.47619047619048,54,1,merge,True,1
+orient,orient yunlin plant,48.0,1,3,merge,True,1
+pacific,pacific compounding pharmacy consultations,28.57142857142857,2,1,merge,True,1
+pacific,pacific medical solutions,43.75,2,1,merge,True,1
+par,par formulations private,22.22222222222222,18,1,check,True,1
+patterson dental,patterson dental supply,82.05128205128204,2,1,merge,True,1
+solco healtcare,solco healthcare u s,85.71428571428572,1,56,check,True,1
+teva,teva industries,42.10526315789473,924,1,check,True,1
+zhejiang jutai,zhejiang jutai pharamceutical,65.11627906976744,1,3,merge,True,1
+compounding,compounding pharmacy of america,52.38095238095239,65,383,merge,False,65
+cardinal health,cardinal healthcare,88.23529411764706,214,42,merge,False,42
+novartis,novartis consumer health,50.0,35,48,merge,False,35
+compounding,compounding shop,81.4814814814815,65,25,merge,False,25
+harvard drug group,harvard drug group dba major and rugby,64.28571428571428,37,24,merge,False,24
+glaxosmithkline,glaxosmithkline consumer healthcare holdings,50.847457627118644,25,21,merge,False,21
+advanced,advanced physician solutions,44.44444444444444,99,18,merge,False,18
+advanced,advanced nutriceuticals,51.61290322580645,99,17,merge,False,17
+boehringer ingelheim,boehringer ingelheim roxane,85.1063829787234,13,15,merge,False,13
+fagron,fagron compounding services,36.36363636363637,22,10,merge,False,10
+glaxosmithkline,glaxosmithkline consumer healthcare dba glaxosmithkline,42.85714285714286,25,10,merge,False,10
+medline industries,medline industries northfield,76.59574468085107,77,10,merge,False,10
+glaxosmithkline,glaxosmithkline consmer healthcare,61.224489795918366,25,9,merge,False,9
+glaxosmithkline consmer healthcare,glaxosmithkline consumer healthcare holdings,87.17948717948718,9,21,check,False,9
+rising,rising holding,60.0,9,13,merge,False,9
+valeant,valeant north america,50.0,8,24,merge,False,8
+noven,noven therapeutics,43.47826086956522,55,7,merge,False,7
+nephron dba nephron sterile compounding center,nephron sterile compounding center,85.0,6,73,check,False,6
+bryant ranch prepack,bryant ranch prepack dba brp,83.33333333333334,12,5,merge,False,5
+compounding,compounding centre at blue ridge,51.162790697674424,65,5,merge,False,5
+eli lilly,eli lilly and,81.81818181818181,5,7,merge,False,5
+merck,merck sharp dohme,45.45454545454546,5,12,merge,False,5
+advanced,advanced accelerator applications,39.02439024390244,99,4,merge,False,4
+asclemed,asclemed dba enovachem,53.333333333333336,4,6,merge,False,4
+hetero,hetero unit iii,57.14285714285714,4,5,merge,False,4
+hetero,hetero unit v,63.1578947368421,4,11,merge,False,4
+johnson johnson,johnson johnson consumer,76.92307692307692,4,20,merge,False,4
+lloyd,lloyd of iowa,55.55555555555556,4,36,merge,False,4
+pai holdings,pai holdings dba associates,61.53846153846154,4,7,merge,False,4
+pfizer,pfizer group,66.66666666666667,162,4,merge,False,4
+taro,taro u s a,57.14285714285714,4,36,check,False,4
+avella of deer valley,avella of deer valley store 38,82.35294117647058,3,50,merge,False,3
+fagron,fagron compounding services dba fagron sterile services,19.672131147540984,22,3,merge,False,3
+fagron compounding services,fagron compounding services dba fagron sterile services,65.85365853658536,10,3,merge,False,3
+glaxosmithkline,glaxosmithkline consumer healthcare holdings dba haleon,42.85714285714286,25,3,merge,False,3
+glaxosmithkline consumer healthcare holdings,glaxosmithkline consumer healthcare holdings dba haleon,88.88888888888889,21,3,merge,False,3
+mallinckrodt,mallinckrodt hospital products,57.14285714285714,6,3,merge,False,3
+new life,new life nutritional center,45.714285714285715,4,3,check,False,3
+shire,shire human genetic therapies,29.411764705882348,3,5,merge,False,3
+aaa,aaa cosmetica sa de cv,24.0,4,2,check,False,2
+advanced,advanced technology,59.25925925925925,99,2,merge,False,2
+apothecary,apothecary shoppe,74.07407407407408,2,33,merge,False,2
+central admixture pharmacy services,central admixture pharmacy services caps los angeles,80.45977011494253,347,2,merge,False,2
+eagle,eagle outsourcing,45.45454545454546,2,2,merge,False,2
+fusion,fusion iv dba axia,50.0,2,64,merge,False,2
+genzyme,genzyme genzyme biosurgery,42.42424242424242,4,2,merge,False,2
+global,global healthcare private,38.70967741935484,2,5,check,False,2
+global,global sanitizers,52.17391304347826,2,6,check,False,2
+global,global widget,63.1578947368421,2,4,check,False,2
+hto nevada,hto nevada dba kirkman,62.5,2,3,merge,False,2
+janssen,janssen ortho l l c,53.84615384615385,12,2,merge,False,2
+janssen,janssen research and development,35.89743589743589,12,2,merge,False,2
+keystone,keystone industries,59.25925925925925,2,20,merge,False,2
+perrigo,perrigo new york,60.86956521739131,104,2,merge,False,2
+sanofi aventis,sanofi aventis u s,87.5,2,64,merge,False,2
+takeda,takeda development center americas,30.000000000000004,20,2,merge,False,2
+valeant,valeant international,50.0,8,2,merge,False,2
+watson,watson actavis florida,42.85714285714286,23,2,merge,False,2
+abrams royal pharamacy,abrams royal pharmacy ii,91.30434782608697,2,1,check,False,1
+advanced,advanced cosmetic research,47.05882352941176,99,1,merge,False,1
+airgas,airgas medical services,41.379310344827594,1,2,merge,False,1
+apothecary,apothecary by design,66.66666666666667,2,1,merge,False,1
+auro pharmacies,auro pharmacies dba central drugs,62.5,12,1,merge,False,1
+b b,b b trade,50.0,1,3,check,False,1
+bella,bella all natural,45.45454545454546,16,1,merge,False,1
+biocompatibles u k,biocompatibles uk,91.42857142857143,1,1,check,False,1
+bristol myers squibb,bristol myers squibb manufacturing,74.07407407407408,6,1,merge,False,1
+brookfield prescription center,brookfield prescription center dba md custom rx,77.92207792207793,1,6,merge,False,1
+cardinal health,cardinal health 200,88.23529411764706,214,1,merge,False,1
+cardinal health,cardinal health dba specialty services,56.60377358490566,214,1,merge,False,1
+coast quality pharmacy,coast quality pharmacy dba anazao health,70.96774193548387,1,32,merge,False,1
+dash,dash xclusive,47.05882352941176,1,1,check,False,1
+eagle,eagle pharmacy,52.63157894736843,2,1,merge,False,1
+empower clinic services,empower clinic services dba empower pharmacy,68.65671641791045,1,2,merge,False,1
+fallon wellness pharmacy,fallon wellness pharmacy l l c,88.88888888888889,1,12,merge,False,1
+fusion,fusion health and vitality,37.5,2,1,merge,False,1
+genesis,genesis partnership sa,48.275862068965516,1,5,merge,False,1
+glaxosmithkline,glaxosmithkline nebraska,76.92307692307692,25,1,merge,False,1
+global,global marketing enterprises,35.29411764705882,2,1,check,False,1
+green,green lumber holdings,38.46153846153846,1,2,merge,False,1
+green,green planet,58.82352941176471,1,1,merge,False,1
+green,green valley drugs,43.47826086956522,1,2,merge,False,1
+gsk consumer health,gsk consumer healthcare,90.47619047619048,1,3,merge,False,1
+hetero,hetero drugs unit 1,48.0,4,1,merge,False,1
+insight,insight a prestige consumer healthcare,31.11111111111111,1,4,merge,False,1
+insight,insight instruments,53.84615384615385,1,1,merge,False,1
+island kinetics d b a covalence,island kinetics dba covalence,90.0,5,1,check,False,1
+mckesson medical surgical,mckesson medical surgical corporate office,74.62686567164178,1,157,merge,False,1
+medline industries,medline industries northpoint services,64.28571428571428,77,1,merge,False,1
+merck,merck sharp dohme wilson facility,26.315789473684216,5,1,merge,False,1
+merck sharp dohme,merck sharp dohme wilson facility,68.0,12,1,merge,False,1
+natural,natural essentials,56.00000000000001,16,1,merge,False,1
+novel d b a lupin,novel d b a lupin somerset,79.06976744186046,1,1,merge,False,1
+novis pr,novis pr dba kramer novis,48.484848484848484,1,1,merge,False,1
+perrigo,perrigo holland,63.63636363636363,104,1,merge,False,1
+perrigo,perrigo israel,66.66666666666667,104,1,merge,False,1
+pfizer,pfizer global supply,46.15384615384615,162,1,merge,False,1
+pfizer,pfizer manufacturing deutschland gmbh,27.906976744186053,162,1,merge,False,1
+procter gamble,procter gamble hair care,73.6842105263158,23,1,merge,False,1
+purdue,purdue l p,75.0,1,2,merge,False,1
+right value drug stores,right value drug stores dba carie boyds prescription shop,57.49999999999999,8,1,merge,False,1
+rx pak,rx pak division of mckesson,36.36363636363637,1,1,merge,False,1
+sanofi,sanofi aventis,60.0,1,2,merge,False,1
+sanofi,sanofi aventis u s,50.0,1,64,merge,False,1
+sanofi,sanofi synthelabo,52.17391304347826,1,1,merge,False,1
+sigan industries,sigan industries group,84.21052631578947,2,1,merge,False,1
+sun global,sun global fze,83.33333333333334,1,4,merge,False,1
+takeda,takeda north america,46.15384615384615,20,1,merge,False,1
+tarmac products,tarmac products d b a axara,71.42857142857143,4,1,merge,False,1
+ucb,ucb biosciences,33.333333333333336,2,1,check,False,1
+ultra supplement,ultra zx supplements,88.88888888888889,1,1,check,False,1
+valeant,valeant north am,60.86956521739131,8,1,merge,False,1
+valeant north am,valeant north america,86.48648648648648,1,24,merge,False,1
+walgreens,walgreens infusion services,50.0,1,69,merge,False,1
+walmart,walmart stores,66.66666666666667,3,1,merge,False,1

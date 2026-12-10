@@ -37,3 +37,7 @@ After merging: 72 drug groups ever short, 28 new since 2023, 44 excluded.
 46% of ANDA listings are repackagers (original_packager is blank). Keeping only True removed them, and median manufacturers per group went from 5 to 4.
 442 of 1,795 generic drug groups (25%) have a single manufacturer.
 78 drug groups are listed only by repackagers, so they're missing from the manufacturer counts.
+Final labels: 1,757 drug groups, 17 shortage positives, 30 disruption positives (1.7%).
+With 30 positives, use at most 3–5 features, and report lift over random.
+Today's manufacturer count is used for labels only, never as a feature.
+when cleaning code changes, every file built from it goes stale. Rerunning notebooks by hand in the right order is fragile. At the end of Phase 2, we'll write one script, src/pipeline.py, that rebuilds everything from data/raw/ in the correct order, so one command keeps everything consistent.
