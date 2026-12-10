@@ -28,3 +28,14 @@ def test_unii_key_is_order_independent():
 def test_drug_group():
     assert drug_group(["ABC123"], "INJECTION, SOLUTION") == "ABC123 | injection"
     assert drug_group(None, "TABLET") is None
+
+
+def test_missing_values_are_handled():
+    nan = float("nan")
+    assert norm_text(nan) == ""
+    assert norm_text(None) == ""
+    assert coarse_form(nan) == "unknown"
+    assert unii_key(nan) is None
+    assert unii_key(None) is None
+    assert ndc11(nan) is None
+    assert drug_group(nan, "TABLET") is None
