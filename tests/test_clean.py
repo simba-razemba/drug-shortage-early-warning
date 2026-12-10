@@ -1,0 +1,30 @@
+from src.clean import norm_text, coarse_form, ndc11, unii_key, drug_group
+
+
+def test_norm_text_expands_abbreviations():
+    assert norm_text("Remifentanil HCl") == "remifentanil hydrochloride"
+    assert norm_text("Naloxone HCl*") == "naloxone hydrochloride"
+
+
+def test_coarse_form_groups_injectables():
+    assert coarse_form("INJECTION, SOLUTION") == "injection"
+    assert coarse_form("INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION") == "injection"
+    assert coarse_form("TABLET, FILM COATED") == "tablet"
+
+
+def test_ndc11_pads_each_part():
+    assert ndc11("0409-4888-02") == "00409488802"   # 4-4-2
+    assert ndc11("12345-678-90") == "12345067890"   # 5-3-2
+    assert ndc11("12345-6789-1") == "12345678901"   # 5-4-1
+    assert ndc11("not an ndc") is None
+
+
+def test_unii_key_is_order_independent():
+    assert unii_key(["B", "A"]) == unii_key(["A", "B"]) == "A+B"
+    assert unii_key("x1 ") == "X1"
+    assert unii_key([]) is None
+
+
+def test_drug_group():
+    assert drug_group(["ABC123"], "INJECTION, SOLUTION") == "ABC123 | injection"
+    assert drug_group(None, "TABLET") is None
