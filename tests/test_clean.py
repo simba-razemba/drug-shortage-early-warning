@@ -1,4 +1,4 @@
-from src.clean import norm_text, coarse_form, ndc11, unii_key, drug_group, moiety_name, drug_group_name
+from src.clean import norm_text, coarse_form, ndc11, unii_key, drug_group, moiety_name, drug_group_name, clean_company
 
 
 def test_norm_text_expands_abbreviations():
@@ -59,3 +59,10 @@ def test_moiety_name_keeps_salts_that_are_the_drug():
 
 def test_drug_group_name():
     assert drug_group_name("Clindamycin Phosphate Injection", "Injection") == "clindamycin | injection"
+
+
+def test_clean_company_strips_legal_words():
+    assert clean_company("Hospira, Inc.") == "hospira"
+    assert clean_company("Teva Pharmaceuticals USA, Inc.") == "teva"
+    assert clean_company("Fresenius Kabi USA, LLC") == "fresenius kabi"
+    assert clean_company(None) is None

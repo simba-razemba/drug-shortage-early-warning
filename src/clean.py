@@ -139,3 +139,42 @@ def drug_group_name(generic_name, dosage_form):
     """The unit of analysis: active ingredient name(s) + coarse dosage form."""
     m = moiety_name(generic_name)
     return f"{m} | {coarse_form(dosage_form)}" if m else None
+
+# Legal suffixes and filler that don't distinguish companies.
+COMPANY_FILLER = {
+    "inc", "llc", "ltd", "limited", "corp", "corporation", "co", "company", "usa", "us",
+    "lp", "plc", "pharmaceuticals", "pharmaceutical", "pharma", "laboratories",
+    "laboratory", "labs", "the",
+}
+
+
+def clean_company(name):
+    """Rule-based company cleaning (step 1 of entity resolution; fuzzy matching comes later)."""
+    words = [w for w in norm_text(name).split() if w not in COMPANY_FILLER]
+    return " ".join(words) or None
+
+
+def _first(v):
+    """openFDA wraps many values in lists; take the first item, or None."""
+    if isinstance(v, (list, tuple)) and v:
+        return v[0]
+    return v if isinstance(v, (str, bool)) else None
+
+
+def clean_ndc(records):
+    """Generic prescription products from the NDC directory, one row per product."""
+    df = pd.json_normalize(records)
+    df = df[(df["marketing_category"] == "ANDA")
+            & (df["product_type"] == "HUMAN PRESCRIPTION DRUG")].copy()
+
+    df["drug_group"] = [drug_group_name(n, f) for n, f in zip(df["generic_name"], df["dosage_form"])]
+    df["labeler"] = df["labeler_name"].map(clean_company)
+    df["start"] = pd.to_datetime(df["marketing_start_date"], format="%Y%m%d", errors="coerce")
+    df["is_controlled"] = df["dea_schedule"].notna() if "dea_schedule" in df else False
+
+    col = "openfda.is_original_packager"
+    df["original_packager"] = df[col].map(_first) if col in df else None
+
+    keep = ["product_ndc", "generic_name", "dosage_form", "drug_group", "labeler_name",
+            "labeler", "start", "is_controlled", "original_packager"]
+    return df[keep]
