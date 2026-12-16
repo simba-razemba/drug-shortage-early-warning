@@ -73,3 +73,9 @@ def build_map(counts, auto, decisions=None):
         for m in members:
             rows.append({"name": m, "canonical": canonical, "count": counts[m]})
     return pd.DataFrame(rows).sort_values(["canonical", "count"], ascending=[True, False])
+
+
+def apply_map(names, company_map):
+    """Map cleaned names to canonical companies; names not in the map stay as they are."""
+    lookup = dict(zip(company_map["name"], company_map["canonical"]))
+    return names.map(lambda n: lookup.get(n, n))

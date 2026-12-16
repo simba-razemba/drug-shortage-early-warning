@@ -19,12 +19,15 @@ ABBREVIATIONS = {
 }
 
 
-def norm_text(s):
-    """Lowercase, strip punctuation, and expand common abbreviations."""
+def norm_text(s, expand=True):
+    """Lowercase, strip punctuation, and (for drug names) expand abbreviations."""
     if not isinstance(s, str):        # None, NaN, numbers: treat as empty
         return ""
-    s = re.sub(r"[^a-z0-9 ]", " ", s.lower())
-    words = [ABBREVIATIONS.get(w, w) for w in s.split()]
+    s = s.lower().replace("'", "").replace("\u2019", "")   # Reddy's -> reddys
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    words = s.split()
+    if expand:
+        words = [ABBREVIATIONS.get(w, w) for w in words]
     return " ".join(words)
 
 
@@ -150,7 +153,7 @@ COMPANY_FILLER = {
 
 def clean_company(name):
     """Rule-based company cleaning (step 1 of entity resolution; fuzzy matching comes later)."""
-    words = [w for w in norm_text(name).split() if w not in COMPANY_FILLER]
+    words = [w for w in norm_text(name, expand=False).split() if w not in COMPANY_FILLER]
     return " ".join(words) or None
 
 

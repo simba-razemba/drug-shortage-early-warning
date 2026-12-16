@@ -66,3 +66,7 @@ def test_clean_company_strips_legal_words():
     assert clean_company("Teva Pharmaceuticals USA, Inc.") == "teva"
     assert clean_company("Fresenius Kabi USA, LLC") == "fresenius kabi"
     assert clean_company(None) is None
+
+def test_clean_company_does_not_expand_drug_abbreviations():
+    assert clean_company("Dr. Reddy's Laboratories Limited") == "dr reddys"
+    assert clean_company("Dr.Reddy'S Lab") == "dr reddys lab"
