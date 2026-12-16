@@ -41,3 +41,8 @@ Final labels: 1,757 drug groups, 17 shortage positives, 30 disruption positives 
 With 30 positives, use at most 3–5 features, and report lift over random.
 Today's manufacturer count is used for labels only, never as a feature.
 when cleaning code changes, every file built from it goes stale. Rerunning notebooks by hand in the right order is fragile. At the end of Phase 2, we'll write one script, src/pipeline.py, that rebuilds everything from data/raw/ in the correct order, so one command keeps everything consistent.
+Company resolution: 561 → 517 manufacturers. Single-maker groups 442 → 447, risky exits 15 → 18, disruption positives 30 → 33.
+Product NDCs are exact IDs, while firm names are fuzzy. Firm matching becomes a cross-check instead of the filter.
+a link rate much lower than expected is a finding, not just a nuisance. Note the expected and actual numbers, then the cause once you know it.
+The name fallback trusts the labeler code. Labeler codes can occasionally move between companies after acquisitions.
+About 14,700 recalls are still unlinked. That's expected, since most are compounders, homeopathics, OTC or brand products outside the generic universe.
