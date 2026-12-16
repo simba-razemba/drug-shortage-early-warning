@@ -33,7 +33,9 @@ def build_makers(ndc_products, company_map):
 def build_labels(makers, shortages, company_map):
     """One row per drug group in the model universe, with both labels."""
     mfr_now = makers.groupby("drug_group")["company"].nunique()
-    universe = set(mfr_now.index)
+       # Universe: drug groups with at least one generic product on the market before the cutoff
+    pre_cutoff = makers[makers["start"] < CUTOFF]
+    universe = set(pre_cutoff["drug_group"].dropna())
 
     # Risky exits: discontinuations from 2023 on that leave 2 or fewer manufacturers
     tbd = shortages[(shortages["status"] == "To Be Discontinued") & (shortages["posted"] >= CUTOFF)].copy()
