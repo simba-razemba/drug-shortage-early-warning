@@ -48,3 +48,5 @@ The name fallback trusts the labeler code. Labeler codes can occasionally move b
 About 14,700 recalls are still unlinked. That's expected, since most are compounders, homeopathics, OTC or brand products outside the generic universe.
 moiety_name drops words containing digits (to remove strengths). This affected only 3 products (NH3N13, a radiotracer), but names like "Vitamin B12" would lose information.
 A spot-check of cluster results caught liraglutide (generic launched 2024) in the pre-2023 universe. The universe filter wasn't applied in code. Fixed: drug groups must have a product with a start date before 2023
+code that starts with def or sits indented inside a function goes in a .py file.
+FORM_WORDS lacks emulsion, kit and preparation. Sorted word order makes display names awkward (for example sodium tetradecyl sulfate).
