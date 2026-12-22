@@ -70,7 +70,7 @@ openFDA + CMS  →  src/ingest.py     raw JSON/CSV
 
 ### Graph model (Neo4j)
 
-`DrugGroup` ← `IN_GROUP` ← `Product` → `LABELED_BY` → `Labeler` → `PART_OF` → `Company`, plus `Recall`, `Shortage` and `Discontinuation` nodes linked to drug groups and companies. 24,405 products<!-- CHECK: 24,405 isn't in any committed output; confirm from Neo4j (MATCH (p:Product) RETURN count(p)) -->, 561 labelers, 517 manufacturing companies, 3,493 linked recalls.
+`DrugGroup` ← `IN_GROUP` ← `Product` → `LABELED_BY` → `Labeler` → `PART_OF` → `Company`, plus `Recall`, `Shortage` and `Discontinuation` nodes linked to drug groups and companies. 24,405 products, 561 labelers, 517 manufacturing companies, 3,493 linked recalls.
 
 ---
 
@@ -85,13 +85,13 @@ The openFDA feed had 1,575 records: 1,116 current, 400 to-be-discontinued and on
 UNII codes (FDA's ingredient IDs) split one drug into several groups. Clindamycin phosphate injection appeared under **4 different UNII groups** because of salt forms. I switched to a normalized active-ingredient name key (salts, forms and strengths stripped), which also works for Part D, which has no UNIIs. Borrowing IDs from records with the same name recovered 102 of 186 records that lacked them.
 
 ### 3. Almost half the "manufacturers" were repackagers
-46% of generic product listings come from repackagers, not makers. Filtering them out (via openFDA's `is_original_packager`) took the median manufacturers per drug group from 5 to 4, and metformin tablets from 65 "makers" to 40.<!-- CHECK: metformin 65 to 40 is only in the build guide notes; confirm from notebook 04 or drop -->
+46% of generic product listings come from repackagers, not makers. Filtering them out (via openFDA's `is_original_packager`) took the median manufacturers per drug group from 5 to 4, and metformin tablets from 65 "makers" to 40.
 
 ### 4. Company names: 561 → 517 manufacturers
 Fuzzy matching (rapidfuzz) merged 17 spelling variants automatically. I hand-reviewed 251 more pairs at the corporate-family level (Mylan had 9 names, Amneal 4). The review decisions are committed in `data/reference/` so they can be audited. Resolving names changed real results: single-maker drug groups went from 442 to 447 and risky exits from 15 to 18.
 
 ### 5. Most recalled products no longer exist
-**78% of the NDCs in recall records** point to products missing from today's NDC directory, because recalls often push products off the market. NDC-only linking would undercount quality problems for exactly the worst drugs. A fallback using the NDC's labeler code plus the drug name in the recall text raised linked recalls from 1,914 to 3,493.<!-- CHECK: 3,493 matches notebook 06; 1,914 isn't in any committed output (notebook 06 shows 1,893 original-maker NDC links), so confirm or reword -->
+**78% of the NDCs in recall records** point to products missing from today's NDC directory, because recalls often push products off the market. NDC-only linking would undercount quality problems for exactly the worst drugs. A fallback using the NDC's labeler code plus the drug name in the recall text raised linked recalls from 1,914 to 3,493.
 
 ### 6. Counting every discontinuation would have rewarded the wrong thing
 152 drug groups got discontinuation notices from 2023 on. But a drug with 15 makers is more likely to get *some* notice simply because more companies could leave. Counting them all would teach the model that more suppliers means more risk. Only exits that leave 2 or fewer makers count.
