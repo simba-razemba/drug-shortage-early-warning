@@ -4,7 +4,7 @@
 
 I built a graph of the US generic drug supply chain (products, manufacturers, recalls, shortages) from four public FDA and CMS sources, then tested whether supplier concentration, recalls and price trends could predict which drugs would be disrupted after 2022.
 
-**Short answer:** dosage form dominates everything. Generic injectables were disrupted at nearly 4× the rate of other drugs since 2023. Every ranking I tried beat chance by about 2.4–2.9×, but a logistic regression did **not** beat the simple rule "list injectables first", and within injectables, supplier concentration, recalls and price trends ranked drugs no better than a coin flip. The project's value is in the data engineering, the graph analysis, and an honest test of a widely held idea.
+**Short answer:** dosage form dominates everything. Generic injectables were disrupted at about 3.5× the rate of other drugs since 2023. Every ranking I tried beat chance by about 2.4–2.9×, but a logistic regression did **not** beat the simple rule "list injectables first", and within injectables, supplier concentration, recalls and price trends ranked drugs no better than a coin flip. The project's value is in the data engineering, the graph analysis, and an honest test of a widely held idea.
 
 **Stack:** Python (pandas, scikit-learn, rapidfuzz) · Neo4j + Graph Data Science · Power BI · pytest
 
@@ -16,11 +16,11 @@ I built a graph of the US generic drug supply chain (products, manufacturers, re
 
 | Finding | Evidence |
 |---|---|
-| **Injectables are where shortages live** | 4.0% of generic injectables were disrupted since 2023 vs 1.1% of other forms. Injectables are 18% of drug groups but 44% of disruptions. |
-| **A handful of companies make most generic injectables** | Of 365 generic injectable drug groups, Fresenius Kabi makes 163 and Hikma 152. Those two are also the only maker for 10 and 8 injectables respectively. |
-| **Shortage history differs by supplier cluster** | Grouping injectables by shared suppliers (Neo4j GDS) gives 26 clusters. The Fresenius Kabi / Hikma / Eugia cluster had 12 of 55 drug groups in shortage (22%), about twice the 11.5% average; two clusters had none. |
+| **Injectables are where shortages live** | 4.0% of generic injectables were disrupted since 2023 vs 1.1% of other forms. Injectables are 18% of the 1,499 modeled drug groups (277) but 44% of disruptions. |
+| **A handful of companies make most generic injectables** | Across all 365 generic injectable drug groups on the market today (not just the model set), Fresenius Kabi makes 163 and Hikma 152. Those two are also the only maker for 10 and 8 injectables respectively. |
+| **Shortage history differs by supplier cluster** | Grouping injectables by shared suppliers (Neo4j GDS) gives 26 clusters. The Fresenius Kabi / Hikma / Eugia cluster had 12 of 55 drug groups in shortage (22%), about twice the 11.5% average; two of the seven large clusters had none. |
 | **The model doesn't beat a simple rule** | Rankings caught 2.4–2.9× more disruptions than chance, but logistic regression tied "injectables first" on the top 50. |
-| **Within injectables, nothing ranks** | Supplier concentration, recalls and price trends gave ROC-AUC 0.41–0.50 within injectables: a coin flip or worse. |
+| **Within injectables, nothing ranks** | Supplier concentration, recalls and price trends gave ROC-AUC 0.41–0.44 within injectables, against 0.50 for a coin flip. |
 
 ![Injectables are where shortages live](powerbi/Screenshots/01_injectables.png)
 
@@ -70,7 +70,7 @@ openFDA + CMS  →  src/ingest.py     raw JSON/CSV
 
 ### Graph model (Neo4j)
 
-`DrugGroup` ← `IN_GROUP` ← `Product` → `LABELED_BY` → `Labeler` → `PART_OF` → `Company`, plus `Recall`, `Shortage` and `Discontinuation` nodes linked to drug groups and companies. 24,405 products, 561 labelers, 517 manufacturing companies, 3,493 linked recalls.
+`DrugGroup` ← `IN_GROUP` ← `Product` → `LABELED_BY` → `Labeler` → `PART_OF` → `Company`, plus `Recall`, `Shortage` and `Discontinuation` nodes linked to drug groups and companies. 24,405 products<!-- CHECK: 24,405 isn't in any committed output; confirm from Neo4j (MATCH (p:Product) RETURN count(p)) -->, 561 labelers, 517 manufacturing companies, 3,493 linked recalls.
 
 ---
 
@@ -85,13 +85,13 @@ The openFDA feed had 1,575 records: 1,116 current, 400 to-be-discontinued and on
 UNII codes (FDA's ingredient IDs) split one drug into several groups. Clindamycin phosphate injection appeared under **4 different UNII groups** because of salt forms. I switched to a normalized active-ingredient name key (salts, forms and strengths stripped), which also works for Part D, which has no UNIIs. Borrowing IDs from records with the same name recovered 102 of 186 records that lacked them.
 
 ### 3. Almost half the "manufacturers" were repackagers
-46% of generic product listings come from repackagers, not makers. Filtering them out (via openFDA's `is_original_packager`) took the median manufacturers per drug group from 5 to 4, and metformin tablets from 65 "makers" to 40.
+46% of generic product listings come from repackagers, not makers. Filtering them out (via openFDA's `is_original_packager`) took the median manufacturers per drug group from 5 to 4, and metformin tablets from 65 "makers" to 40.<!-- CHECK: metformin 65 to 40 is only in the build guide notes; confirm from notebook 04 or drop -->
 
 ### 4. Company names: 561 → 517 manufacturers
 Fuzzy matching (rapidfuzz) merged 17 spelling variants automatically. I hand-reviewed 251 more pairs at the corporate-family level (Mylan had 9 names, Amneal 4). The review decisions are committed in `data/reference/` so they can be audited. Resolving names changed real results: single-maker drug groups went from 442 to 447 and risky exits from 15 to 18.
 
 ### 5. Most recalled products no longer exist
-**78% of the NDCs in recall records** point to products missing from today's NDC directory, because recalls often push products off the market. NDC-only linking would undercount quality problems for exactly the worst drugs. A fallback using the NDC's labeler code plus the drug name in the recall text raised linked recalls from 1,914 to 3,493.
+**78% of the NDCs in recall records** point to products missing from today's NDC directory, because recalls often push products off the market. NDC-only linking would undercount quality problems for exactly the worst drugs. A fallback using the NDC's labeler code plus the drug name in the recall text raised linked recalls from 1,914 to 3,493.<!-- CHECK: 3,493 matches notebook 06; 1,914 isn't in any committed output (notebook 06 shows 1,893 original-maker NDC links), so confirm or reword -->
 
 ### 6. Counting every discontinuation would have rewarded the wrong thing
 152 drug groups got discontinuation notices from 2023 on. But a drug with 15 makers is more likely to get *some* notice simply because more companies could leave. Counting them all would teach the model that more suppliers means more risk. Only exits that leave 2 or fewer makers count.
@@ -108,7 +108,6 @@ Fuzzy matching (rapidfuzz) merged 17 spelling variants automatically. I hand-rev
 ### Graph analysis
 - Linking injectables that share any manufacturer connects 98% of all possible pairs: a few companies make most of the market.
 - Jaccard node similarity + Louvain (Neo4j GDS) found **26 supplier clusters** (modularity 0.64), including real niche markets the algorithm found from who-makes-what alone: radiopharmaceuticals and dental anesthetic cartridges.
-- I tested whether the riskiest cluster was a Fresenius Kabi–Hikma "duopoly". It wasn't: drugs made by both had the same shortage rate as the rest (27% vs 29%).
 
 ![Supplier clusters](powerbi/Screenshots/03_clusters.png)
 
@@ -145,7 +144,7 @@ In the graph, large injectables (16+ products) had been in shortage 20.6% of the
 ## What would improve this
 
 1. **More labeled history.** Rebuild shortage start and end dates from Internet Archive snapshots of FDA's shortage pages. This would allow a true time-based backtest. (A 2025 HHS/ASPE analysis took the same approach.)
-2. **Data the public sources lack:** hospital usage, therapeutic class (6 of the 11 shortages in the highest-risk cluster were acute-care or anesthesia drugs), and manufacturing-site data.
+2. **Data the public sources lack:** hospital usage, therapeutic class, and manufacturing-site data.
 
 ---
 
